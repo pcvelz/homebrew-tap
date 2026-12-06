@@ -10,13 +10,13 @@ end
 class Splaude < Formula
   desc "Local inference engine for Apple silicon, built around the model"
   homepage "https://github.com/pcvelz/splaude"
-  url "https://github.com/pcvelz/splaude/releases/download/1.8.6/splash-1.8.6-arm64-macos26.tar.gz"
-  sha256 "996f36fdacffe8cf0cc375b576790cebb905482d64173c51d149c0d1c20dfeea"
+  url "https://github.com/pcvelz/splaude/releases/download/1.8.7/splash-1.8.7-arm64-macos26.tar.gz"
+  sha256 "76151da79ceca13083230dee0369de90038752aff5e67630a08b1ca1934bbb70"
   license "Apache-2.0"
 
   bottle do
-    root_url "https://github.com/pcvelz/splaude/releases/download/1.8.6"
-    sha256 arm64_golden_gate: "4f78a3bb8015f82758fe5355b5c6cf6e1bb641cc7f7542f1d49ef13912c7d0f5"
+    root_url "https://github.com/pcvelz/splaude/releases/download/1.8.7"
+    sha256 arm64_golden_gate: "725c0e29ae87f1c7bacebae6f3868a81acb4c1fcaee305a4d1ab974771c914da"
   end
 
   depends_on arch: :arm64
@@ -28,7 +28,7 @@ class Splaude < Formula
     (bin/"splaude").write <<~SH
       #!/bin/sh
       export PYTHONDONTWRITEBYTECODE=1
-      exec "#{opt_libexec}/python/bin/python3" -u "#{opt_libexec}/install/launcher.py" "$@"
+      exec "#{opt_libexec}/python/bin/python3" -s -u "#{opt_libexec}/install/launcher.py" "$@"
     SH
     chmod 0755, bin/"splaude"
     # Transition alias: the command was called splash-claude before the rename.
