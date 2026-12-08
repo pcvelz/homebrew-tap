@@ -1,6 +1,6 @@
 cask "splaude-app" do
-  version "1.8.7"
-  sha256 "d7a41bf2a510a6f257994d02057d45bd9789061ac063874bb1eb02d050513da4"
+  version "1.8.8"
+  sha256 "0ecbfbdcc3c5339ad50179a94158aa7d8cd645b22662a3b3641b598ce3d3ae97"
 
   url "https://github.com/pcvelz/splaude/releases/download/#{version}/Splash-#{version}.dmg"
   name "Splash"
