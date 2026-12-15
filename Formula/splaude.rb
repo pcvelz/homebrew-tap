@@ -10,13 +10,13 @@ end
 class Splaude < Formula
   desc "Local inference engine for Apple silicon, built around the model"
   homepage "https://github.com/pcvelz/splaude"
-  url "https://github.com/pcvelz/splaude/releases/download/1.9.1/splash-1.9.1-arm64-macos26.tar.gz"
-  sha256 "4829869ddb673317fbaa70b118d37c7901b913ff9722975001320a5718453820"
+  url "https://github.com/pcvelz/splaude/releases/download/1.9.2/splash-1.9.2-arm64-macos26.tar.gz"
+  sha256 "08805979c2b11dd0790b627a68a2cc4eaf84f60f32c367f691752efd745a9015"
   license "Apache-2.0"
 
   bottle do
-    root_url "https://github.com/pcvelz/splaude/releases/download/1.9.1"
-    sha256 arm64_golden_gate: "e53513e057c1b0ecd5afb9306b28f763ad1eda9eb16f6f3a028ad7fe9d9a0beb"
+    root_url "https://github.com/pcvelz/splaude/releases/download/1.9.2"
+    sha256 arm64_golden_gate: "d92174a06903fb37dc1de23721b49b8a432b2b766f4df60d7fd52505a3541535"
   end
 
   depends_on arch: :arm64
