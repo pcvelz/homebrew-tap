@@ -10,24 +10,26 @@ end
 class Splaude < Formula
   desc "Local inference engine for Apple silicon, built around the model"
   homepage "https://github.com/pcvelz/splaude"
-  url "https://github.com/pcvelz/splaude/releases/download/1.10.1/splash-1.10.1-arm64-macos26.tar.gz"
-  sha256 "f170b66afeb121eeda490519204d3ba9df351bcc73b5c101c71ef79375830b63"
+  url "https://github.com/pcvelz/splaude/releases/download/1.10.2/splash-1.10.2-arm64-macos26.tar.gz"
+  sha256 "60d5935f0eaf847f685139c6e29e4f0819fb212b12a176e03c80f70da27a3214"
   license "Apache-2.0"
 
   bottle do
-    root_url "https://github.com/pcvelz/splaude/releases/download/1.10.1"
-    sha256 arm64_golden_gate: "bba7ce7880f627557002d564d1712126e1bcca940d99010d96c0f5f17cef21f6"
+    root_url "https://github.com/pcvelz/splaude/releases/download/1.10.2"
+    sha256 arm64_golden_gate: "57083aee19e69f8a6fdd14fada3358a85443bf1602b3e66bfbe5e863da2bec6a"
   end
 
   depends_on arch: :arm64
   depends_on macos: :tahoe
   depends_on SplaudeMacOSRequirement
 
+  # llguidance's library has no room in its header for a longer name.
+  preserve_rpath
+
   def install
     libexec.install Dir["*"]
     (bin/"splaude").write <<~SH
       #!/bin/sh
-      export PYTHONDONTWRITEBYTECODE=1
       exec "#{opt_libexec}/python/bin/python3" -s -u "#{opt_libexec}/install/launcher.py" "$@"
     SH
     chmod 0755, bin/"splaude"
